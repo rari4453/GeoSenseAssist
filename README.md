@@ -1,6 +1,4 @@
 <a id="readme-top"></a>
-
-
 <br />
 <div align="center">
   <a href="https://github.com/zuhairsiddiqui/GeoSenseAssist-Project/blob/main/README.md">
