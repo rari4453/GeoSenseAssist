@@ -11,18 +11,6 @@
 
   <p align="center">
     An accessibility-focused math assistant for analyzing geometric shapes, graphs, and equations with multimodal AI, voice navigation, and text-to-speech.
-    <br /><br />
-    <a href="https://github.com/users/zuhairsiddiqui/projects/1">Sprint 1</a>
-    &middot;
-    <a href="https://github.com/users/zuhairsiddiqui/projects/6">Sprint 2</a>
-    &middot;
-    <a href="https://github.com/users/zuhairsiddiqui/projects/7">Sprint 3</a>
-    &middot;
-    <a href="https://geosenseassist-3f7440326683.herokuapp.com/">Project Link</a>
-    &middot;
-    <a href="https://github.com/zuhairsiddiqui/GeoSenseAssist-Project/issues/new">Report Issues</a>
-  </p>
-</div>
 
 <div align="center">
 
