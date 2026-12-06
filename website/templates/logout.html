@@ -1,0 +1,131 @@
+<!DOCTYPE html> <!--https://www.w3schools.com/howto/tryit.asp?filename=tryhow_make_a_website_intro-->
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Logout Confirmation</title>
+    <meta http-equiv="refresh" content="5;url=/"> <!--https://stackoverflow.com/questions/5411538/how-to-redirect-one-html-page-to-another-on-load-->
+    <style> /* wait 5s then redirect */
+    body {
+        font-family: Arial, sans-serif;
+        background-color: #f4f4f4; /* match homepage */
+        text-align: center;
+        margin: 0;
+        padding: 0;
+    }
+
+    /* Header bar styling */
+    .header-bar {
+        width: 100%;
+        background-color: blue;
+        color: white;
+        padding: 20px 40px;
+        font-size: 28px; 
+        font-weight: bold;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        box-sizing: border-box;
+    }
+
+
+    /* Brand name inside header */
+    .header-name {
+        font-size: 30px;
+        color: white;
+        text-decoration: none;
+    }
+
+
+    /* Container for Log In / Sign Up buttons */
+    .header-buttons {
+        display: flex;
+        gap: 12px;
+    }
+
+    /* Header buttons style */
+    .header-button {
+        background-color: white;
+        color: blue;
+        border: none;
+        padding: 12px 20px;
+        border-radius: 6px;
+        font-size: 22px;
+        font-weight: bold;
+        cursor: pointer;
+        text-decoration: none;
+        text-align: center;
+        min-width: 100px;
+
+        /* Animation */
+        letter-spacing: 0.05rem;
+        position: relative;
+        overflow: hidden;
+        transition: all 0.3s ease-in-out;
+        z-index: 1;
+        box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    }
+
+    .header-button:hover {
+        transform: scale(0.95);
+        box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+        background-color: #008000;
+        color: white;
+    }
+
+    /* Logout confirmation box */
+    .container {
+        background: white;
+        padding: 30px;
+        border-radius: 12px;
+        box-shadow: 0px 4px 10px rgba(0, 0, 0, 0.1);
+        text-align: center;
+        max-width: 400px;
+        margin: 100px auto;
+    }
+
+    /* Text styles */
+    h1 {
+        color: #1976d2;
+        margin-bottom: 10px;
+    }
+
+    p {
+        color: #333;
+        font-size: 18px;
+    }
+
+    .small-text {
+        color: #666;
+        font-size: 14px;
+        margin-top: 10px;
+    }
+
+
+    </style>
+</head>
+
+<body>
+    <div class="header-bar">
+        <a href="/" class="header-name" style="text-decoration: none; color: white;">Geosense Assist</a>
+        <div class="header-buttons">
+            {% if session.get("user_email") %}
+                <a href="/logout" class="header-button">Log Out</a>
+            {% else %}
+                <a href="/login" class="header-button">Log In</a>
+                <a href="/signup" class="header-button">Sign Up</a>
+            {% endif %}
+        </div>
+    </div>
+
+    <div class="container">
+        <h1>Logout Confirmation</h1>
+        <p>You have successfully been logged out!</p>
+        <p class="small-text">You will be redirected to the home page in 5 seconds...</p>
+    </div>
+    <script src="{{ url_for('static', filename='js/voice-nav.js') }}"></script>
+</body>
+
+</html>
+ 

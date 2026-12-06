@@ -1,0 +1,111 @@
+<!DOCTYPE html>  <!-- Defines the document type and HTML version -->
+<!-- Source/inspiration: https://www.w3schools.com/howto/tryit.asp?filename=tryhow_make_a_website_intro -->
+<html lang="en">
+<head>
+    <meta charset="UTF-8"> <!-- Sets character encoding -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"> <!-- Makes site responsive -->
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='styling/website.css') }}">
+
+
+</head>
+
+<body>
+    <!-- Header section with site title and login/signup -->
+    <div class="header-bar">
+        <a href="/" class="header-name" style="text-decoration: none; color: white;">Geosense Assist</a>
+        <div class="header-buttons">
+            {% if session.get("user_email") %} <!-- if user is logged in, display logout instead of signup/login -->
+                 <a href="/logout" class="header-button">Log Out</a>
+             {% else %}
+                 <a href="/login" class="header-button">Log In</a>
+                 <a href="/signup" class="header-button">Sign Up</a>
+             {% endif %}
+        </div>
+    </div>
+
+    <!-- Voice navigation button -->
+    <button id="start-recording" class="custom-button" style="margin: 20px auto;">Voice Navigation</button>
+
+    <!-- Upload buttons for shape/graph/equation analysis and history -->
+    <div class="button-container">
+        <!-- Analyze Shapes -->
+        <form action="/upload_shapes" method="POST" enctype="multipart/form-data">
+<input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+            <input type="hidden" name="educationLevel" id="educationLevelShapes" value="elementarylevel">
+            <input type="file" name="fileUpload" accept=".jpg,.jpeg,.png,.gif,.webp" class="file-input" id="shapesFile" onchange="previewImage(this); this.form.submit()">
+            <label for="shapesFile" class="custom-button">Analyze Shapes</label>
+        </form>
+
+        <!-- Analyze Graphs -->
+        <form action="/upload_graphs" method="POST" enctype="multipart/form-data">
+<input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+            <input type="hidden" name="educationLevel" id="educationLevelGraphs" value="elementarylevel">
+            <input type="file" name="fileUpload" accept=".jpg,.jpeg,.png,.gif,.webp" class="file-input" id="graphsFile" onchange="previewImage(this); this.form.submit()">
+            <label for="graphsFile" class="custom-button">Analyze Graphs</label>
+        </form>
+
+        <!-- Analyze Equations -->
+        <form action="/upload_equations" method="POST" enctype="multipart/form-data">
+<input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+            <input type="hidden" name="educationLevel" id="educationLevelEquations" value="elementarylevel">
+            <input type="file" name="fileUpload" accept=".jpg,.jpeg,.png,.gif,.webp" class="file-input" id="equationsFile" onchange="previewImage(this); this.form.submit()">
+            <label for="equationsFile" class="custom-button">Analyze Equations</label>
+        </form>
+
+        <!-- View submission history -->
+        <a href="/history" class="custom-button">Submission History</a>
+    </div>
+
+    <!-- Quiz generation button -->
+    <div style="display: flex; justify-content: center; margin-top: 20px;">
+        <a href="/quiz" class="custom-button">Generate Quiz</a>
+    </div>
+
+    <!-- Education level selector -->
+    <h2 style="margin-top: 40px;">Select Education Level</h2>
+    <div class="education-buttons">
+    <button type="button" id="edu-btn-elementary" class="circle-button" onclick="setEducationLevel('elementarylevel', this)">K-5</button>
+    <button type="button" id="edu-btn-middle" class="circle-button" onclick="setEducationLevel('middlelevel', this)">6-12</button>
+    <button type="button" id="edu-btn-college" class="circle-button" onclick="setEducationLevel('collegelevel', this)">12+</button>
+</div>
+
+    <!-- Image preview area -->
+    <img id="image-preview" src="#" alt="Preview Image">
+
+    <!-- JavaScript logic -->
+    <script>
+        // Set the selected education level and update all hidden inputs
+        function setEducationLevel(level, element) {
+            document.querySelectorAll("input[name='educationLevel']").forEach(input => {
+                input.value = level;
+            });
+
+            // Highlight selected circle button
+            document.querySelectorAll(".circle-button").forEach(btn => {
+                btn.classList.remove("selected");
+            });
+
+            element.classList.add("selected");
+        }
+
+        // Show preview of selected image before submission
+        function previewImage(input) {
+            const file = input.files[0];
+            if (!file) return;
+
+            const preview = document.getElementById('image-preview');
+            const reader = new FileReader();
+
+            reader.onload = function () {
+                preview.src = reader.result;
+                preview.style.display = 'block';
+            };
+            reader.readAsDataURL(file);
+        }
+    </script>
+
+       <!-- Added the new voice navigation script HERE -->
+       <script src="{{ url_for('static', filename='js/voice-nav.js') }}"></script>
+</body>
+</html>

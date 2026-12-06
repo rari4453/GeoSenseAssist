@@ -1,0 +1,12 @@
+.env
+__pycache__/
+*.pyc
+uploads/
+captured_images/
+.DS_Store
+Thumbs.db
+venv/
+myenv/
+.venv/
+.pytest_cache/
+flask.log

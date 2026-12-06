@@ -1,0 +1,154 @@
+<!DOCTYPE html> <!--https://www.w3schools.com/howto/tryit.asp?filename=tryhow_make_a_website_intro-->
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Graph Analysis</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f4f4f4;
+            text-align: center;
+            margin: 0;
+            padding: 0;
+        }
+
+        .header-bar {
+            width: 100%;
+            background-color: blue;
+            color: white;
+            text-align: left;
+            padding: 20px 40px;
+            font-size: 28px;
+            font-weight: bold;
+            display: flex;
+            justify-content: flex-start;
+            align-items: center;
+            box-sizing: border-box;
+        }
+
+        .header-name {
+            flex-grow: 1;
+            font-size: 30px; 
+        }
+
+        .header-buttons {
+            display: flex;
+            gap: 12px;
+        }
+
+        .header-button {
+            background-color: white;
+            color: blue;
+            border: none;
+            padding: 12px 20px;
+            border-radius: 6px;
+            font-size: 22px; 
+            font-weight: bold;
+            cursor: pointer;
+            text-decoration: none;
+            text-align: center;
+            min-width: 100px;
+        }
+
+        .header-button:hover {
+            background-color: #008000;
+        }
+
+        h1 {
+            font-size: 40px; 
+            font-weight: bold;
+            color: black;
+            margin-top: 20px;
+        }
+
+        h2 {
+            font-size: 30px; 
+            font-weight: bold;
+            color: black;
+            margin-top: 20px;
+        }
+
+        p {
+            font-size: 24px; 
+            color: black;
+            margin: 10px 0;
+        }
+
+        img {
+            max-width: 600px; 
+            margin-top: 20px;
+            border-radius: 10px;
+            box-shadow: 2px 2px 10px rgba(0, 0, 0, 0.2);
+        }
+
+        button {
+            font-size: 24px; 
+            padding: 14px 28px;
+            background-color: blue;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            margin-top: 20px;
+        }
+
+        button:hover {
+            background-color: #008000; 
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Add the header bar from the "website" page -->
+    <div class="header-bar">
+        <a href="/" class="header-name" style="text-decoration: none; color: white;">Geosense Assist</a>
+        <div class="header-buttons">
+            {% if session.get("user_email") %} <!-- if user is logged in, display logout instead of signup/login -->
+                <a href="/logout" class="header-button">Log Out</a>
+            {% else %}
+                <a href="/login" class="header-button">Log In</a>
+                <a href="/signup" class="header-button">Sign Up</a>
+            {% endif %}
+        </div>
+    </div>
+
+    <h1>Analysis</h1>
+    <p>Uploaded File: {{ filename }}</p>
+    <img src="{{ url_for('views.uploaded_file', filename=filename) }}" alt="Uploaded Equation Image" />
+    <p>Analysis Result: {{ result }}</p>
+
+    <h2>Click the button to hear analysis</h2>
+    <h3>Press P to Pause/Play and R to Restart the Audio</h3>
+    <button type="submit" onclick="playTTS()">Audio Analysis</button>
+
+    <script type="">
+        const tts = window.speechSynthesis;
+        function playTTS(){
+            const input = {{ result|tojson }}
+            utterance = new SpeechSynthesisUtterance(input);
+            tts.speak(utterance);
+        }
+
+        document.body.addEventListener("keydown", function(event) {
+                
+                console.log(event.keyCode);
+                if(event.keyCode === 80){
+                    if(tts.paused===false){
+                        tts.pause();
+                    } else if(tts.paused===true){
+                        tts.resume();
+                    }
+                }
+                if(event.keyCode === 82){
+                    tts.cancel();
+                    playTTS();
+                }
+        });
+
+
+        </script>
+
+<script src="{{ url_for('static', filename='js/voice-nav.js') }}"></script>
+</body>
+</html>

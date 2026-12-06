@@ -1,0 +1,10 @@
+Flask>=3.0
+mysql-connector-python
+python-dotenv
+pillow
+werkzeug
+google-genai
+cloudinary
+requests
+gunicorn
+pytest
